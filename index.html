@@ -1,0 +1,2816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delta Solar Power | San Antonio Residential & Commercial Solar</title>
+    <meta name="description" content="San Antonio's trusted local solar panel installation company since 2013. Top-rated residential & commercial solar systems, battery storage, and $0-down financing. 4.9★ Google rated.">
+    <meta name="keywords" content="Solar San Antonio, Solar Panel Installation San Antonio, Commercial Solar TX, Battery Storage San Antonio, Delta Solar Power">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & CSS VARIABLES
+           ========================================================================== */
+        :root {
+            /* Colors */
+            --bg-dark: #0B132B;
+            --bg-surface: #111D38;
+            --bg-surface-elevated: #1C2951;
+            --bg-glass: rgba(11, 19, 43, 0.92);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(245, 158, 11, 0.35);
+            
+            --solar-amber: #F59E0B;
+            --solar-orange: #F97316;
+            --solar-yellow: #FBBF24;
+            --solar-gradient: linear-gradient(135deg, #F59E0B 0%, #F97316 100%);
+            
+            --sky-blue: #0EA5E9;
+            --eco-green: #10B981;
+            --eco-green-glow: rgba(16, 185, 129, 0.2);
+            
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --text-dim: #64748B;
+            
+            /* Typography */
+            --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            /* Shadows & Effects */
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 30px -5px rgba(0, 0, 0, 0.6), 0 0 40px rgba(245, 158, 11, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+            
+            /* Layout */
+            --max-width: 1280px;
+            --header-height: 84px;
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            box-sizing: border-box;
+        }
+
+        /* Typography Utilities */
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1.1rem;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: var(--radius-full);
+            color: var(--solar-amber);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4.2vw, 2.85rem);
+            margin-bottom: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title span {
+            background: var(--solar-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* Button Component */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            padding: 0.75rem 1.6rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+            outline: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--solar-gradient);
+            color: #0F172A;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.55);
+            background: linear-gradient(135deg, #FBBF24 0%, #F97316 100%);
+        }
+
+        .btn-secondary {
+            background: var(--bg-surface-elevated);
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .btn-phone {
+            background: rgba(14, 165, 233, 0.12);
+            color: var(--sky-blue);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-phone:hover {
+            background: rgba(14, 165, 233, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Badge Pills */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.35rem 0.85rem;
+            border-radius: var(--radius-full);
+        }
+
+        .badge-green {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--eco-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        /* ==========================================================================
+           2. SPLASH INTRO LANDING SCREEN WITH ANIMATED LOGO
+           ========================================================================== */
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            background: #060B18;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            overflow: hidden;
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        .splash-screen.hide {
+            opacity: 0;
+            transform: scale(1.05);
+            pointer-events: none;
+        }
+
+        .splash-bg-glow {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, rgba(14, 165, 233, 0.08) 50%, transparent 70%);
+            filter: blur(80px);
+            animation: splashPulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes splashPulse {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            100% { transform: scale(1.15); opacity: 1; }
+        }
+
+        .splash-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        /* Animated Orbiting & Glowing Logo */
+        .animated-logo-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .solar-orbit-ring {
+            position: absolute;
+            inset: -15px;
+            border-radius: 50%;
+            border: 2px dashed rgba(245, 158, 11, 0.6);
+            animation: orbitRotate 14s linear infinite;
+        }
+
+        .solar-orbit-ring-outer {
+            position: absolute;
+            inset: -28px;
+            border-radius: 50%;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            animation: orbitRotate 22s linear infinite reverse;
+        }
+
+        @keyframes orbitRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-image-box {
+            width: 120px;
+            height: 120px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 0 35px rgba(245, 158, 11, 0.5), 0 0 70px rgba(245, 158, 11, 0.2);
+            border: 2px solid rgba(245, 158, 11, 0.6);
+            animation: logoScaleIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            background: #0B132B;
+        }
+
+        @keyframes logoScaleIn {
+            0% { transform: scale(0.6) rotate(-10deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .splash-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .splash-brand-title {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            animation: splashFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+        }
+
+        .splash-brand-title span {
+            background: var(--solar-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .splash-brand-sub {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 2.25rem;
+            animation: splashFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
+        }
+
+        @keyframes splashFadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .splash-loader-bar {
+            width: 260px;
+            max-width: 80%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .splash-loader-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--solar-gradient);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+            transition: width 2.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .splash-enter-btn {
+            padding: 0.9rem 2.25rem;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 25px rgba(245, 158, 11, 0.45);
+            animation: splashFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards;
+        }
+
+        .splash-skip-hint {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-top: 1.25rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* ==========================================================================
+           3. ANIMATIONS SYSTEM (Scroll Reveal & Entrance)
+           ========================================================================== */
+        @keyframes headerSlideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes heroFadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes floatSlow {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.2); }
+            50% { box-shadow: 0 0 35px rgba(245, 158, 11, 0.45); }
+        }
+
+        /* Scroll Reveal Base Classes */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .is-visible {
+            opacity: 1 !important;
+            transform: translate(0, 0) scale(1) !important;
+        }
+
+        /* Staggered Delay Helpers */
+        .stagger-1 { transition-delay: 0.08s; }
+        .stagger-2 { transition-delay: 0.16s; }
+        .stagger-3 { transition-delay: 0.24s; }
+        .stagger-4 { transition-delay: 0.32s; }
+        .stagger-5 { transition-delay: 0.4s; }
+        .stagger-6 { transition-delay: 0.48s; }
+        .stagger-7 { transition-delay: 0.56s; }
+        .stagger-8 { transition-delay: 0.64s; }
+
+        /* Initial Hero Animations */
+        .hero-animate-1 { animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards; }
+        .hero-animate-2 { animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards; }
+        .hero-animate-3 { animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards; }
+        .hero-animate-4 { animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.55s backwards; }
+        .hero-animate-5 { animation: heroFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards; }
+
+        /* ==========================================================================
+           4. HEADER & SPACIOUS STICKY NAVIGATION WITH LOGO
+           ========================================================================== */
+        .top-bar {
+            background: #060B18;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .top-info {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .top-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .top-info-item svg {
+            width: 15px;
+            height: 15px;
+            color: var(--solar-amber);
+            flex-shrink: 0;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            animation: headerSlideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow-md);
+            background: rgba(11, 19, 43, 0.95);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 800;
+            font-size: 1.35rem;
+            font-family: var(--font-heading);
+            color: var(--text-main);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .header-logo-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
+            border: 1.5px solid rgba(245, 158, 11, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .logo:hover .header-logo-badge {
+            transform: scale(1.08) rotate(4deg);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.65);
+        }
+
+        .header-logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text span {
+            color: var(--solar-amber);
+        }
+
+        /* Navigation Links */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.925rem;
+            color: var(--text-muted);
+            position: relative;
+            padding: 0.4rem 0;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--solar-gradient);
+            border-radius: 2px;
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .nav-phone-link {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            padding: 0.6rem 1.1rem;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            transition: all 0.25s ease;
+        }
+
+        .nav-phone-link:hover {
+            border-color: var(--solar-amber);
+            color: var(--solar-amber);
+            background: rgba(245, 158, 11, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--text-main);
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        .mobile-drawer-cta {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            margin-top: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        /* ==========================================================================
+           5. HERO SECTION
+           ========================================================================== */
+        .hero {
+            position: relative;
+            padding: 5rem 0 6.5rem 0;
+            overflow: hidden;
+        }
+
+        .hero-bg-glow {
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, rgba(14, 165, 233, 0.06) 45%, rgba(11, 19, 43, 0) 70%);
+            filter: blur(90px);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.45rem 1.1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-full);
+            margin-bottom: 1.75rem;
+            animation: pulseGlow 4s infinite alternate;
+        }
+
+        .trust-stars {
+            color: var(--solar-amber);
+            display: flex;
+            gap: 3px;
+        }
+
+        .trust-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+            line-height: 1.12;
+            margin-bottom: 1.35rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title span {
+            background: var(--solar-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2.25rem;
+            max-width: 560px;
+            line-height: 1.65;
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            margin-bottom: 2.75rem;
+        }
+
+        .hero-features-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            list-style: none;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .hero-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .hero-feature-item svg {
+            color: var(--eco-green);
+            flex-shrink: 0;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-lg);
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-image-wrapper:hover img {
+            transform: scale(1.04);
+        }
+
+        /* Floating Overlay Cards */
+        .floating-card {
+            position: absolute;
+            background: rgba(17, 29, 56, 0.92);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.35rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 3;
+            transition: transform 0.3s ease;
+        }
+
+        .floating-card:hover {
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .floating-card-1 {
+            bottom: -20px;
+            left: -20px;
+            border-left: 4px solid var(--solar-amber);
+        }
+
+        .floating-card-2 {
+            top: 25px;
+            right: -15px;
+            border-left: 4px solid var(--eco-green);
+        }
+
+        .floating-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--solar-amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-card-2 .floating-card-icon {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--eco-green);
+        }
+
+        .floating-card-val {
+            font-size: 1.25rem;
+            font-weight: 800;
+            font-family: var(--font-heading);
+        }
+
+        .floating-card-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ==========================================================================
+           6. CALCULATOR INTERACTIVE WIDGET
+           ========================================================================== */
+        .calculator-section {
+            padding: 4.5rem 0;
+            position: relative;
+        }
+
+        .calc-box {
+            background: linear-gradient(145deg, rgba(28, 41, 81, 0.85), rgba(17, 29, 56, 0.95));
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: var(--radius-lg);
+            padding: 3.5rem 3rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calc-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--solar-gradient);
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .calc-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .calc-slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .slider-value {
+            color: var(--solar-amber);
+            font-size: 1.35rem;
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: #1E293B;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--solar-amber);
+            cursor: pointer;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.7);
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .calc-results-card {
+            background: rgba(11, 19, 43, 0.85);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 2.25rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .calc-results-card:hover {
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .calc-saving-number {
+            font-size: 3.25rem;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            background: var(--solar-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0.5rem 0;
+            line-height: 1;
+        }
+
+        .calc-stats-mini {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin: 1.75rem 0;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .stat-mini-item {
+            text-align: center;
+        }
+
+        .stat-mini-val {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--eco-green);
+        }
+
+        .stat-mini-lbl {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           7. SERVICES SECTION (VISUAL IMAGE THUMBNAILS & ANIMATED CARDS)
+           ========================================================================== */
+        .services {
+            padding: 6.5rem 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: var(--solar-gradient);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 10;
+        }
+
+        .service-card:hover::before {
+            width: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(245, 158, 11, 0.5);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.6), 0 0 30px rgba(245, 158, 11, 0.2);
+        }
+
+        .service-img-wrapper {
+            position: relative;
+            height: 190px;
+            overflow: hidden;
+        }
+
+        .service-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .service-card:hover .service-img-wrapper img {
+            transform: scale(1.12);
+        }
+
+        .service-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11, 19, 43, 0.2) 0%, rgba(17, 29, 56, 0.95) 100%);
+        }
+
+        .service-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(11, 19, 43, 0.82);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: var(--solar-amber);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            z-index: 5;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .service-body {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .service-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s ease;
+        }
+
+        .service-card:hover .service-title {
+            color: var(--solar-amber);
+        }
+
+        .service-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--solar-amber);
+            transition: gap 0.25s ease;
+        }
+
+        .service-card:hover .service-link {
+            gap: 0.75rem;
+            color: #FFFFFF;
+        }
+
+        .service-link svg {
+            transition: transform 0.25s ease;
+        }
+
+        .service-card:hover .service-link svg {
+            transform: translateX(4px);
+            color: var(--solar-amber);
+        }
+
+        /* ==========================================================================
+           8. WHY CHOOSE US
+           ========================================================================== */
+        .why-us {
+            padding: 6.5rem 0;
+            background: var(--bg-surface);
+            position: relative;
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4.5rem;
+            align-items: center;
+        }
+
+        .why-us-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .why-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 1.85rem;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .why-card:hover {
+            border-color: rgba(14, 165, 233, 0.45);
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .why-card-icon {
+            color: var(--sky-blue);
+            margin-bottom: 1.1rem;
+        }
+
+        .why-card-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .why-card-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .why-us-visual {
+            position: relative;
+        }
+
+        .why-us-visual img {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-lg);
+            height: 480px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .experience-stat-overlay {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--solar-gradient);
+            color: #0F172A;
+            padding: 1.75rem 2.25rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            animation: pulseGlow 4s infinite alternate;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ==========================================================================
+           9. PROCESS SECTION
+           ========================================================================== */
+        .process {
+            padding: 6.5rem 0;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.75rem;
+            position: relative;
+        }
+
+        .process-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 2.25rem 1.75rem;
+            position: relative;
+            z-index: 2;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .process-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(245, 158, 11, 0.45);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-full);
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--solar-amber);
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            transition: all 0.35s ease;
+        }
+
+        .process-card:hover .step-number {
+            background: var(--solar-gradient);
+            color: #0F172A;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .step-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           10. REVIEWS & TESTIMONIALS
+           ========================================================================== */
+        .reviews {
+            padding: 6.5rem 0;
+            background: var(--bg-surface);
+        }
+
+        .google-reviews-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            padding: 1rem 2.25rem;
+            border-radius: var(--radius-full);
+            width: max-content;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        .google-logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.25rem;
+        }
+
+        .review-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(245, 158, 11, 0.35);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .review-rating {
+            color: var(--solar-amber);
+            display: flex;
+            gap: 3px;
+            margin-bottom: 1.25rem;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-style: italic;
+            margin-bottom: 1.75rem;
+            line-height: 1.65;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .reviewer-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: var(--radius-full);
+            background: var(--bg-surface-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--solar-amber);
+            border: 1px solid var(--border-glass);
+        }
+
+        .reviewer-details h5 {
+            font-size: 0.95rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .reviewer-details p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .sample-content-tag {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            font-style: italic;
+        }
+
+        /* ==========================================================================
+           11. CONTACT & CTA SECTION
+           ========================================================================== */
+        .contact {
+            padding: 6.5rem 0;
+            position: relative;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+        }
+
+        .contact-info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 1.65rem;
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateX(6px);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--solar-amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .info-details p {
+            color: var(--text-muted);
+            font-size: 0.925rem;
+        }
+
+        /* Contact Form */
+        .contact-form-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 2.75rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-title {
+            font-size: 1.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 2.25rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.35rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1.1rem;
+            color: var(--text-main);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--solar-amber);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* ==========================================================================
+           12. FOOTER & DISCLAIMER
+           ========================================================================== */
+        footer {
+            background: #050A17;
+            border-top: 1px solid var(--border-glass);
+            padding: 5rem 0 2rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 3.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 1.35rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        .footer-title {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 1.35rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--solar-amber);
+        }
+
+        .footer-hours-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            font-size: 0.875rem;
+        }
+
+        .footer-hours-list li {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .placeholder-disclaimer-banner {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px dashed rgba(245, 158, 11, 0.4);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            text-align: center;
+            color: var(--solar-amber);
+            font-size: 0.85rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.8rem;
+        }
+
+        /* Modal Popup */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 10, 23, 0.88);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 2.75rem;
+            max-width: 560px;
+            width: 92%;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(20px) scale(0.96);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--text-main);
+        }
+
+        /* ==========================================================================
+           13. COMPREHENSIVE RESPONSIVE BREAKPOINTS (MOBILE S 320px STRICT FIT)
+           ========================================================================== */
+        @media (max-width: 1200px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .hero-title {
+                font-size: 3rem;
+            }
+            .why-us-grid {
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .hero-grid,
+            .why-us-grid,
+            .calc-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-visual {
+                margin-top: 1.5rem;
+            }
+
+            .hero-image-wrapper img {
+                height: 380px;
+            }
+
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        /* Mobile Screens (640px and below) */
+        @media (max-width: 640px) {
+            :root {
+                --header-height: 72px;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .top-bar {
+                display: none;
+            }
+
+            header {
+                height: var(--header-height);
+            }
+
+            /* Hide heavy header buttons on mobile top bar so header NEVER overflows! */
+            .nav-phone-link,
+            .nav-actions .btn-primary {
+                display: none !important;
+            }
+
+            .nav-actions {
+                gap: 0.25rem;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            /* Mobile Drawer Navigation Screen */
+            .nav-links {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(6, 11, 23, 0.98);
+                backdrop-filter: blur(28px);
+                -webkit-backdrop-filter: blur(28px);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 2rem 1.5rem 3rem 1.5rem;
+                gap: 1.25rem;
+                border-bottom: 1px solid var(--border-glass);
+                display: none;
+                overflow-y: auto;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-links.active {
+                display: flex;
+                animation: headerSlideDown 0.3s ease;
+            }
+
+            .nav-links a {
+                font-size: 1.15rem;
+                padding: 0.5rem 0;
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .mobile-drawer-cta {
+                display: flex;
+            }
+
+            /* Hero Responsiveness */
+            .hero {
+                padding: 2.5rem 0 3.5rem 0;
+            }
+
+            .trust-badge {
+                padding: 0.35rem 0.85rem;
+                font-size: 0.75rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .trust-text {
+                font-size: 0.78rem;
+            }
+
+            .hero-title {
+                font-size: clamp(1.75rem, 6.5vw, 2.25rem);
+                line-height: 1.2;
+            }
+
+            .hero-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-ctas .btn {
+                width: 100%;
+            }
+
+            .hero-image-wrapper img {
+                height: 260px;
+            }
+
+            /* Convert floating cards on mobile to clean stacked blocks */
+            .floating-card {
+                position: relative;
+                inset: auto;
+                margin-top: 1rem;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            /* Sections & Grids */
+            .calculator-section,
+            .services,
+            .why-us,
+            .process,
+            .reviews,
+            .contact {
+                padding: 3.5rem 0;
+            }
+
+            .calc-box {
+                padding: 1.75rem 1.1rem;
+            }
+
+            .calc-saving-number {
+                font-size: 2.2rem;
+            }
+
+            .calc-stats-mini {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .service-img-wrapper {
+                height: 170px;
+            }
+
+            .service-body {
+                padding: 1.25rem;
+            }
+
+            .why-us-features {
+                grid-template-columns: 1fr;
+            }
+
+            .why-us-visual img {
+                height: 280px;
+            }
+
+            .experience-stat-overlay {
+                position: relative;
+                bottom: 0;
+                right: 0;
+                margin-top: 1.25rem;
+                width: 100%;
+                border-radius: var(--radius-md);
+                padding: 1.25rem 1rem;
+            }
+
+            .stat-number {
+                font-size: 2.35rem;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .google-reviews-header {
+                width: 100%;
+                padding: 0.85rem 1rem;
+                flex-direction: column;
+                gap: 0.35rem;
+                border-radius: var(--radius-md);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .contact-form-card {
+                padding: 1.75rem 1.1rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .modal-card {
+                padding: 1.75rem 1.15rem;
+            }
+
+            .splash-content {
+                padding: 1.25rem;
+            }
+
+            .animated-logo-container {
+                width: 100px;
+                height: 100px;
+            }
+
+            .logo-image-box {
+                width: 85px;
+                height: 85px;
+            }
+
+            .splash-brand-title {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         CINEMATIC SPLASH INTRO LANDING WITH ANIMATED LOGO
+         ========================================================================== -->
+    <div class="splash-screen" id="splashScreen" onclick="enterWebsite()">
+        <div class="splash-bg-glow"></div>
+        <div class="splash-content">
+            <div class="animated-logo-container">
+                <div class="solar-orbit-ring"></div>
+                <div class="solar-orbit-ring-outer"></div>
+                <div class="logo-image-box">
+                    <img src="assets/images/logo.jpg" alt="Delta Solar Power Logo" class="splash-logo-img">
+                </div>
+            </div>
+            
+            <h1 class="splash-brand-title">DELTA <span>SOLAR</span> POWER</h1>
+            <p class="splash-brand-sub">San Antonio's Trusted Solar Energy Partner Since 2013</p>
+            
+            <div class="splash-loader-bar">
+                <div class="splash-loader-fill" id="splashLoaderFill"></div>
+            </div>
+            
+            <button class="btn btn-primary splash-enter-btn" onclick="event.stopPropagation(); enterWebsite();">
+                <span>Enter Website</span>
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+            
+            <div class="splash-skip-hint">Click anywhere to enter website</div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         TOP ANNOUNCEMENT BAR
+         ========================================================================== -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-info">
+                <div class="top-info-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>6836 San Pedro Ave Suite 205, San Antonio, TX 78216</span>
+                </div>
+                <div class="top-info-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Mon–Fri: 9AM–5PM | Sat: 9AM–1PM</span>
+                </div>
+            </div>
+            <div class="top-info-item">
+                <span class="badge badge-green">⚡ CPS Energy Certified Partner</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         STICKY HEADER & NAV WITH LOGO
+         ========================================================================== -->
+    <header id="mainHeader">
+        <div class="container nav-container">
+            <a href="#" class="logo" onclick="replaySplash(event)">
+                <div class="header-logo-badge">
+                    <img src="assets/images/logo.jpg" alt="Delta Solar Power Logo">
+                </div>
+                <div class="logo-text">DELTA <span>SOLAR</span></div>
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#services" class="nav-item">Services</a></li>
+                    <li><a href="#calculator" class="nav-item">Calculator</a></li>
+                    <li><a href="#why-us" class="nav-item">Why Us</a></li>
+                    <li><a href="#process" class="nav-item">Process</a></li>
+                    <li><a href="#reviews" class="nav-item">Reviews</a></li>
+                    <li><a href="#contact" class="nav-item">Contact</a></li>
+                    
+                    <li class="mobile-drawer-cta">
+                        <button class="btn btn-primary" style="width: 100%;" onclick="openQuoteModal()">Get Free Quote</button>
+                        <a href="tel:2109607652" class="btn btn-phone" style="width: 100%; text-align: center;">Call (210) 960-7652</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="tel:2109607652" class="nav-phone-link" aria-label="Call Delta Solar Power">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <span>(210) 960-7652</span>
+                </a>
+                <button class="btn btn-primary" onclick="openQuoteModal()">Get Free Quote</button>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==========================================================================
+             HERO SECTION (WITH INITIAL LANDING ANIMATIONS)
+             ========================================================================== -->
+        <section class="hero" id="hero">
+            <div class="hero-bg-glow"></div>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="trust-badge hero-animate-1">
+                        <div class="trust-stars">★ ★ ★ ★ ★</div>
+                        <div class="trust-text">4.9 Average Rating (230+ Google Reviews)</div>
+                    </div>
+
+                    <h1 class="hero-title hero-animate-2">
+                        Harness San Antonio’s Sun. <span>Lower Energy Bills Forever.</span>
+                    </h1>
+
+                    <p class="hero-subtitle hero-animate-3">
+                        San Antonio’s trusted solar installation expert since 2013. We engineer custom residential & commercial solar systems built to maximize energy savings and withstand Texas heat.
+                    </p>
+
+                    <div class="hero-ctas hero-animate-4">
+                        <button class="btn btn-primary" onclick="openQuoteModal()">
+                            <span>Request Free On-Site Quote</span>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                        <a href="tel:2109607652" class="btn btn-phone">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            <span>Call (210) 960-7652</span>
+                        </a>
+                    </div>
+
+                    <ul class="hero-features-list hero-animate-4">
+                        <li class="hero-feature-item">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            <span>$0-Down Solar Financing</span>
+                        </li>
+                        <li class="hero-feature-item">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            <span>30% Federal Tax Credit Eligible</span>
+                        </li>
+                        <li class="hero-feature-item">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            <span>25-Year Equipment Warranty</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual hero-animate-5">
+                    <div class="hero-image-wrapper">
+                        <img src="assets/images/hero-roof.jpg" alt="Delta Solar Power Residential Solar Panel Installation in San Antonio, TX">
+                    </div>
+
+                    <div class="floating-card floating-card-1">
+                        <div class="floating-card-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <div class="floating-card-val">$42,500+</div>
+                            <div class="floating-card-label">Avg 25-Yr Energy Savings</div>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-card-2">
+                        <div class="floating-card-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <div class="floating-card-val">100% Turnkey</div>
+                            <div class="floating-card-label">CPS Permits & HOA Managed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             INTERACTIVE SAVINGS CALCULATOR
+             ========================================================================== -->
+        <section class="calculator-section" id="calculator">
+            <div class="container">
+                <div class="calc-box reveal-scale">
+                    <div class="calc-grid">
+                        <div class="calc-controls">
+                            <div>
+                                <span class="section-tag">Interactive Estimator</span>
+                                <h3 style="font-size: 1.85rem; margin-top: 0.25rem;">Estimate Your Solar Savings</h3>
+                                <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;">Adjust your current monthly electricity bill to calculate potential 25-year return in San Antonio.</p>
+                            </div>
+
+                            <div class="calc-slider-group">
+                                <div class="slider-header">
+                                    <span>Average Monthly Electric Bill</span>
+                                    <span class="slider-value" id="billDisplay">$250/mo</span>
+                                </div>
+                                <input type="range" id="billRange" min="100" max="600" step="10" value="250" oninput="updateCalculator(this.value)">
+                            </div>
+                        </div>
+
+                        <div class="calc-results-card">
+                            <div style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Estimated 25-Year Savings</div>
+                            <div class="calc-saving-number" id="savingsDisplay">$48,600</div>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Based on CPS Energy rates & San Antonio solar irradiance</p>
+
+                            <div class="calc-stats-mini">
+                                <div class="stat-mini-item">
+                                    <div class="stat-mini-val" id="taxCreditDisplay">$5,400</div>
+                                    <div class="stat-mini-lbl">30% Tax Credit</div>
+                                </div>
+                                <div class="stat-mini-item">
+                                    <div class="stat-mini-val" id="co2Display">142 Tons</div>
+                                    <div class="stat-mini-lbl">CO2 Offset</div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" style="width: 100%;" onclick="openQuoteModalWithEstimate()">Lock In This Estimate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             SERVICES SECTION (WITH RICH IMAGE THUMBNAILS & ANIMATED CARDS)
+             ========================================================================== -->
+        <section class="services" id="services">
+            <div class="container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-tag">Comprehensive Solutions</span>
+                    <h2 class="section-title">End-to-End <span>Solar & Storage Services</span></h2>
+                    <p class="section-subtitle">From custom residential array design to heavy commercial installations and battery storage, we handle every detail locally in San Antonio.</p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <div class="service-card reveal-on-scroll stagger-1">
+                        <div class="service-img-wrapper">
+                            <img src="assets/images/service-1.jpg" alt="Solar Panel Installation">
+                            <div class="service-img-overlay"></div>
+                            <span class="service-badge">Installation</span>
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Solar Panel Installation</h3>
+                            <p class="service-desc">Tier-1 monocrystalline panels installed with extreme precision, maximum roof heat protection, and 25-year performance guarantees.</p>
+                            <a href="#contact" class="service-link" onclick="openQuoteModal()">
+                                <span>Request Quote & Details</span>
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="service-card reveal-on-scroll stagger-2">
+                        <div class="service-img-wrapper">
+                            <img src="assets/images/service-2.jpg" alt="Solar System Design">
+                            <div class="service-img-overlay"></div>
+                            <span class="service-badge">3D CAD Design</span>
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Solar System Design</h3>
+                            <p class="service-desc">3D shading & CAD engineering tailored specifically to your home’s roof angle, azimuth, and family kilowatt usage patterns.</p>
+                            <a href="#contact" class="service-link" onclick="openQuoteModal()">
+                                <span>Request Quote & Details</span>
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="service-card reveal-on-scroll stagger-3">
+                        <div class="service-img-wrapper">
+                            <img src="assets/images/service-3.jpg" alt="Site Assessment">
+                            <div class="service-img-overlay"></div>
+                            <span class="service-badge">Drone Survey</span>
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Site Assessment</h3>
+                            <p class="service-desc">Comprehensive on-site drone survey and roof structural check with transparent findings and zero sales pressure.</p>
+                            <a href="#contact" class="service-link" onclick="openQuoteModal()">
+                                <span>Request Quote & Details</span>
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="service-card reveal-on-scroll stagger-4">
+                        <div class="service-img-wrapper">
+                            <img src="assets/images/service-4.jpg" alt="Financing & Incentive Guidance">
+                            <div class="service-img-overlay"></div>
+                            <span class="service-badge">ITC & Rebates</span>
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Financing & Incentive Help</h3>
+                            <p class="service-desc">Expert guidance locking in the 30% Federal ITC credit, local CPS Energy rebates, and flexible $0-down solar loans.</p>
+                            <a href="#contact" class="service-link" onclick="openQuoteModal()">
+                                <span>Request Quote & Details</span>
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="service-card reveal-on-scroll stagger-5">
+                        <div class="service-img-wrapper">
+                            <img src="assets/images/service-5.jpg" alt="Solar Maintenance & Repair">
+                            <div class="service-img-overlay"></div>
+                            <span class="service-badge">Thermal Check</span>
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Maintenance & Repair</h3>
+                            <p class="service-desc">Inverter diagnostics, thermal inspection, panel cleaning, and storm damage repair for all solar brand systems.</p>
+                            <a href="#contact" class="service-link" onclick="openQuoteModal()">
+                                <span>Request Quote & Details</span>
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="service-card reveal-on-scroll stagger-6">
+                        <div class="service-img-wrapper">
+                            <img src="assets/images/service-6.jpg" alt="Energy Monitoring & Optimization">
+                            <div class="service-img-overlay"></div>
+                            <span class="service-badge">24/7 Mobile App</span>
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Energy Monitoring</h3>
+                            <p class="service-desc">Real-time smartphone monitoring tracking hourly solar production, grid export, and live household power consumption.</p>
+                            <a href="#contact" class="service-link" onclick="openQuoteModal()">
+                                <span>Request Quote & Details</span>
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 7 -->
+                    <div class="service-card reveal-on-scroll stagger-7">
+                        <div class="service-img-wrapper">
+                            <img src="assets/images/service-7.jpg" alt="Battery Storage Solutions">
+                            <div class="service-img-overlay"></div>
+                            <span class="service-badge">Whole-Home Backup</span>
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Battery Storage Solutions</h3>
+                            <p class="service-desc">Whole-home emergency backup batteries keeping lights, HVAC, and refrigeration running during grid blackouts.</p>
+                            <a href="#contact" class="service-link" onclick="openQuoteModal()">
+                                <span>Request Quote & Details</span>
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 8 -->
+                    <div class="service-card reveal-on-scroll stagger-8">
+                        <div class="service-img-wrapper">
+                            <img src="assets/images/service-8.jpg" alt="System Upgrades & Expansion">
+                            <div class="service-img-overlay"></div>
+                            <span class="service-badge">Array Expansion</span>
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">System Upgrades & Expansion</h3>
+                            <p class="service-desc">Seamlessly expand existing solar arrays with additional high-output panels or integrate modern smart batteries.</p>
+                            <a href="#contact" class="service-link" onclick="openQuoteModal()">
+                                <span>Request Quote & Details</span>
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             WHY CHOOSE US SECTION
+             ========================================================================== -->
+        <section class="why-us" id="why-us">
+            <div class="container why-us-grid">
+                <div class="reveal-left">
+                    <span class="section-tag">The Delta Difference</span>
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">
+                        Built on Trust, <span>Not High-Pressure Sales</span>
+                    </h2>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                        Since 2013, Delta Solar Power has stood out in Central Texas by putting homeowners and local business owners first. We prioritize long-term relationships over quick sales, giving you honest data and reliable engineering.
+                    </p>
+
+                    <div class="why-us-features">
+                        <div class="why-card reveal-on-scroll stagger-1">
+                            <div class="why-card-icon">
+                                <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            </div>
+                            <h4 class="why-card-title">In Business Since 2013</h4>
+                            <p class="why-card-desc">13+ years of continuous service in San Antonio & surrounding communities.</p>
+                        </div>
+
+                        <div class="why-card reveal-on-scroll stagger-2">
+                            <div class="why-card-icon">
+                                <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            </div>
+                            <h4 class="why-card-title">Transparent Pricing</h4>
+                            <p class="why-card-desc">No hidden installation fees or door-to-door high markup gimmicks.</p>
+                        </div>
+
+                        <div class="why-card reveal-on-scroll stagger-3">
+                            <div class="why-card-icon">
+                                <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <h4 class="why-card-title">Local San Antonio Team</h4>
+                            <p class="why-card-desc">Local engineers & certified technicians based right on San Pedro Ave.</p>
+                        </div>
+
+                        <div class="why-card reveal-on-scroll stagger-4">
+                            <div class="why-card-icon">
+                                <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                            </div>
+                            <h4 class="why-card-title">Financing & Rebate Pros</h4>
+                            <p class="why-card-desc">We file all CPS Energy rebate paperwork and federal tax credit documentation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="why-us-visual reveal-right">
+                    <img src="assets/images/commercial-solar.jpg" alt="Commercial Solar Panel Installation by Delta Solar Power">
+                    <div class="experience-stat-overlay">
+                        <div class="stat-number">13+</div>
+                        <div class="stat-label">Years of Solar Excellence in San Antonio</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             HOW IT WORKS / PROCESS
+             ========================================================================== -->
+        <section class="process" id="process">
+            <div class="container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-tag">Simple & Transparent</span>
+                    <h2 class="section-title">Our 4-Step <span>Solar Journey</span></h2>
+                    <p class="section-subtitle">We guide you seamlessly from initial savings evaluation to flip-of-the-switch power generation.</p>
+                </div>
+
+                <div class="process-steps">
+                    <!-- Step 1 -->
+                    <div class="process-card reveal-on-scroll stagger-1">
+                        <div class="step-number">01</div>
+                        <h3 class="step-title">Free Site Assessment</h3>
+                        <p class="step-desc">We review your recent CPS Energy bills and conduct a detailed roof drone survey to evaluate solar potential.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="process-card reveal-on-scroll stagger-2">
+                        <div class="step-number">02</div>
+                        <h3 class="step-title">Custom Design & Approval</h3>
+                        <p class="step-desc">Engineers craft a high-yield solar plan, handle HOA approvals, and secure all CPS Energy permits.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="process-card reveal-on-scroll stagger-3">
+                        <div class="step-number">03</div>
+                        <h3 class="step-title">1-Day Precision Installation</h3>
+                        <p class="step-desc">Our certified in-house installation team mounts panels, wires inverters, and tests system safety.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="process-card reveal-on-scroll stagger-4">
+                        <div class="step-number">04</div>
+                        <h3 class="step-title">Grid Interconnect & Monitoring</h3>
+                        <p class="step-desc">We coordinate net metering setup with CPS Energy and activate your 24/7 mobile energy dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             REVIEWS / TESTIMONIALS SECTION
+             ========================================================================== -->
+        <section class="reviews" id="reviews">
+            <div class="container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-tag">Verified Customer Feedback</span>
+                    <h2 class="section-title">What San Antonio <span>Homeowners Say</span></h2>
+                    <p class="section-subtitle">Read real feedback from local families and business owners who switched to solar with Delta.</p>
+                </div>
+
+                <div class="google-reviews-header reveal-scale">
+                    <span class="google-logo"><span style="color: #4285F4">G</span><span style="color: #EA4335">o</span><span style="color: #FBBC05">o</span><span style="color: #4285F4">g</span><span style="color: #34A853">l</span><span style="color: #EA4335">e</span> Reviews</span>
+                    <span style="font-weight: 700; font-size: 1.1rem; color: var(--solar-amber)">4.9 ★</span>
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">(230+ Verified Reviews)</span>
+                </div>
+
+                <div class="reviews-grid">
+                    <!-- Testimonial 1 -->
+                    <div class="review-card reveal-on-scroll stagger-1">
+                        <div>
+                            <div class="review-rating">★ ★ ★ ★ ★</div>
+                            <p class="review-text">"Delta Solar Power made our switch to solar completely hassle-free. They explained every detail of CPS Energy incentives, and our electric bill dropped from $320 down to $28 in summer!"</p>
+                        </div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">MR</div>
+                            <div class="reviewer-details">
+                                <h5>Marcus & Elena R.</h5>
+                                <p>Stone Oak, San Antonio • Solar & Battery Installed 2023</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="review-card reveal-on-scroll stagger-2">
+                        <div>
+                            <div class="review-rating">★ ★ ★ ★ ★</div>
+                            <p class="review-text">"No door-to-door pushiness like other solar companies. They gave us an honest quote on San Pedro Ave, finished installation in a single day, and helped us claim the 30% tax credit."</p>
+                        </div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">DS</div>
+                            <div class="reviewer-details">
+                                <h5>David S.</h5>
+                                <p>Alamo Heights, TX • Residential Solar System</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="review-card reveal-on-scroll stagger-3">
+                        <div>
+                            <div class="review-rating">★ ★ ★ ★ ★</div>
+                            <p class="review-text">"We hired Delta Solar for our commercial auto shop roof. Outstanding craftsmanship, professional crew, and our ROI projection is right on target. Highly recommend!"</p>
+                        </div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">JL</div>
+                            <div class="reviewer-details">
+                                <h5>Jorge L.</h5>
+                                <p>San Antonio, TX • Commercial Solar Array</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sample-content-tag">
+                    * Sample customer testimonial showcase for concept presentation
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             CONTACT & CTA SECTION
+             ========================================================================== -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info-panel reveal-left">
+                        <div>
+                            <span class="section-tag">Get In Touch</span>
+                            <h2 class="section-title" style="text-align: left;">
+                                Ready to <span>Power Your Home?</span>
+                            </h2>
+                            <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                                Visit our San Antonio office or reach out to schedule a free, no-obligation solar assessment and savings analysis.
+                            </p>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div class="info-details">
+                                <h4>San Antonio Headquarters</h4>
+                                <p>6836 San Pedro Ave Suite 205<br>San Antonio, TX 78216</p>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div class="info-details">
+                                <h4>Phone & Support</h4>
+                                <p>Direct: <a href="tel:2109607652" style="color: var(--solar-amber); font-weight: 700;">(210) 960-7652</a></p>
+                            </div>
+                        </div>
+
+                        <!-- Hours -->
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div class="info-details">
+                                <h4>Business Hours</h4>
+                                <p>Monday – Friday: 9:00 AM – 5:00 PM<br>Saturday: 9:00 AM – 1:00 PM<br>Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <div class="contact-form-card reveal-right">
+                        <h3 class="form-title">Request a Free Quote</h3>
+                        <p class="form-subtitle">Fill out this quick form and a local solar specialist will contact you within 24 hours.</p>
+
+                        <form id="quoteForm" onsubmit="handleFormSubmit(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name *</label>
+                                    <input type="text" id="fullName" class="form-control" placeholder="e.g. John Miller" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" class="form-control" placeholder="(210) 555-0123" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="propertyType">Property Type</label>
+                                    <select id="propertyType" class="form-control">
+                                        <option value="Residential">Residential Single Family</option>
+                                        <option value="Commercial">Commercial / Business</option>
+                                        <option value="Multi-Family">Multi-Family / HOA</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="avgBill">Approximate Monthly Electric Bill</label>
+                                <select id="avgBill" class="form-control">
+                                    <option value="$100-$200">$100 – $200 / month</option>
+                                    <option value="$200-$350" selected>$200 – $350 / month</option>
+                                    <option value="$350-$500">$350 – $500 / month</option>
+                                    <option value="$500+">$500+ / month</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Property Address or Notes</label>
+                                <textarea id="message" class="form-control" placeholder="Provide your street address in San Antonio for faster roof shading analysis..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
+                                <span>Submit Quote Request</span>
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+         FOOTER
+         ========================================================================== -->
+    <footer>
+        <div class="container">
+            <div class="placeholder-disclaimer-banner">
+                <strong>NOTE TO BUSINESS OWNER:</strong> This is a placeholder website concept designed for <strong>Delta Solar Power</strong> in San Antonio, TX — not an official site. You can claim and customize this website to launch live.
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo" onclick="replaySplash(event)">
+                        <div class="header-logo-badge">
+                            <img src="assets/images/logo.jpg" alt="Delta Solar Power Logo">
+                        </div>
+                        <div class="logo-text">DELTA <span>SOLAR</span></div>
+                    </a>
+                    <p>
+                        San Antonio's trusted, customer-first residential & commercial solar installer since 2013. Helping Central Texas families achieve energy independence with honest pricing.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Solar Services</a></li>
+                        <li><a href="#calculator">Savings Calculator</a></li>
+                        <li><a href="#why-us">Why Choose Us</a></li>
+                        <li><a href="#process">How It Works</a></li>
+                        <li><a href="#reviews">Customer Reviews</a></li>
+                        <li><a href="#contact">Free Quote</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Operating Hours</h4>
+                    <ul class="footer-hours-list">
+                        <li><span>Monday – Friday</span> <span>9:00 AM – 5:00 PM</span></li>
+                        <li><span>Saturday</span> <span>9:00 AM – 1:00 PM</span></li>
+                        <li><span>Sunday</span> <span style="color: var(--solar-orange)">Closed</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">San Antonio Office</h4>
+                    <p style="margin-bottom: 0.75rem;">6836 San Pedro Ave Suite 205<br>San Antonio, TX 78216</p>
+                    <p style="margin-bottom: 0.75rem;">Phone: <a href="tel:2109607652" style="color: var(--solar-amber); font-weight: 700;">(210) 960-7652</a></p>
+                    <p style="font-size: 0.8rem; color: var(--text-dim);">Serving San Antonio, Stone Oak, Alamo Heights, Boerne, New Braunfels, Helotes, Schertz & surrounding TX area.</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Delta Solar Power. All rights reserved.</div>
+                <div>San Antonio Residential & Commercial Solar Photovoltaic Specialists</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         QUOTE MODAL POPUP
+         ========================================================================== -->
+    <div class="modal-overlay" id="quoteModal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeQuoteModal()">&times;</button>
+            <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Get Your Free Solar Quote</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;" id="modalSubtitle">
+                Enter your info to receive a personalized solar savings report for your San Antonio home.
+            </p>
+
+            <form onsubmit="handleModalSubmit(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" class="form-control" placeholder="(210) 555-0123" required>
+                </div>
+                <div class="form-group">
+                    <label>San Antonio Area Zip Code</label>
+                    <input type="text" class="form-control" placeholder="e.g. 78216" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    Submit Quote Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT LOGIC (SPLASH ANIMATION, SCROLL REVEAL & INTERACTION)
+         ========================================================================== -->
+    <script>
+        // Splash Loader Animation Progress
+        const splashFill = document.getElementById('splashLoaderFill');
+        const splashScreen = document.getElementById('splashScreen');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                if (splashFill) splashFill.style.width = '100%';
+            }, 100);
+
+            setTimeout(() => {
+                enterWebsite();
+            }, 2500);
+        });
+
+        function enterWebsite() {
+            if (splashScreen) {
+                splashScreen.classList.add('hide');
+            }
+        }
+
+        function replaySplash(e) {
+            e.preventDefault();
+            if (splashScreen) {
+                splashFill.style.width = '0%';
+                splashScreen.classList.remove('hide');
+                setTimeout(() => {
+                    splashFill.style.width = '100%';
+                }, 100);
+                setTimeout(() => {
+                    enterWebsite();
+                }, 2500);
+            }
+        }
+
+        // Header Scroll Shadow Effect
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Hamburger Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth Nav Link Close on Mobile & Active ScrollSpy
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').includes(current)) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        document.querySelectorAll('#navLinks a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // IntersectionObserver Scroll Reveal Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.12
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Calculator Interactive Function
+        function updateCalculator(val) {
+            const bill = parseInt(val);
+            document.getElementById('billDisplay').innerText = `$${bill}/mo`;
+            
+            const annualBill = bill * 12;
+            const total25YrBillNoSolar = annualBill * 25 * 1.35;
+            const estimatedSolarCost = annualBill * 6.5;
+            const savings = Math.round(total25YrBillNoSolar - estimatedSolarCost);
+            const taxCredit = Math.round(bill * 21.6);
+            const co2Offset = Math.round(bill * 0.57);
+
+            document.getElementById('savingsDisplay').innerText = `$${savings.toLocaleString()}`;
+            document.getElementById('taxCreditDisplay').innerText = `$${taxCredit.toLocaleString()}`;
+            document.getElementById('co2Display').innerText = `${co2Offset} Tons`;
+        }
+
+        // Modal Functions
+        function openQuoteModal() {
+            document.getElementById('modalSubtitle').innerText = "Enter your info to receive a personalized solar savings report for your San Antonio home.";
+            document.getElementById('quoteModal').classList.add('active');
+        }
+
+        function openQuoteModalWithEstimate() {
+            const bill = document.getElementById('billDisplay').innerText;
+            const savings = document.getElementById('savingsDisplay').innerText;
+            document.getElementById('modalSubtitle').innerText = `Quote requested for estimated bill of ${bill} (Est 25-Yr Savings: ${savings}).`;
+            document.getElementById('quoteModal').classList.add('active');
+        }
+
+        function closeQuoteModal() {
+            document.getElementById('quoteModal').classList.remove('active');
+        }
+
+        document.getElementById('quoteModal').addEventListener('click', (e) => {
+            if (e.target.id === 'quoteModal') {
+                closeQuoteModal();
+            }
+        });
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert("Thank you! Your quote request for Delta Solar Power has been received. A San Antonio solar consultant will reach out to you within 24 hours.");
+            e.target.reset();
+        }
+
+        function handleModalSubmit(e) {
+            e.preventDefault();
+            closeQuoteModal();
+            alert("Thank you! Your solar quote request has been submitted successfully.");
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
